@@ -985,6 +985,9 @@ Q.forEach((q,i)=>{q.ek2s=q.s1.s;q.ek2o=q.s1.o.slice();q.s1.s=PAR[i].s;q.s1.o=PAR
  fix(1,2,0,'Güneş ile Dünya’nın hemen hemen aynı büyüklükte olduğunu düşündün. Gökyüzünde Güneş küçük görünüyor, değil mi?');
  fix(14,2,2,'Bu iki süre birbirine bağlıdır: ikisi de yıl değil, yaklaşık bir aydır.');
  Q[0].br[0].caps[0]='Afişte Güneş yıldız, Ay hilal. Peki uzaydan bakınca da böyle mi?';Q[0].br[0].caps[3]='Güneş, Dünya ve Ay: üçü de küre. Afişe kürelerini çizebilirsin!';})();
+/* ===== v2.1: EK-2 şık sırası dengelendi; iç harfler testteki yeni harflerle aynı ===== */
+const PERM=[[0,2,1,3],[1,0,2,3],[0,2,3,1],[0,1,2,3],[1,0,2,3],[0,2,3,1],[0,1,2,3],[0,1,2,3],[0,2,3,1],[1,0,2,3],[0,1,2,3],[0,2,1,3],[2,0,1,3],[0,2,3,1],[0,1,2,3],[0,2,1,3],[0,1,3,2],[1,0,2,3],[0,2,1,3],[0,1,2,3]];
+Q.forEach((q,i)=>{const p=PERM[i];const o=q.s1.o,e=q.ek2o,ov=OV[i],n={};q.s1.o=p.map(k=>o[k]);q.ek2o=p.map(k=>e[k]);p.forEach((k,j)=>{if(ov[k])n[j]=ov[k]});OV[i]=n;q.s1.c=p.indexOf(q.s1.c)});
 /* Minimal QR (byte mode, ECC-L, v1-10) */
 const QR=(function(){
 const ECC=[7,10,15,20,26,18,20,24,30,18],NB=[1,1,1,1,1,2,2,2,2,4];
@@ -1198,7 +1201,7 @@ function runQuestion(A,qi,mode,o){const q=Q[qi],MAX=CFG().maxAtt||3;if(!S.prog[q
   logRow({tur:'cevap',modul:sec.id,soru:qi+1,deneme:pr.att.length,gosterilen:LET[sel],secilen:LET[oi],dogru:ok?1:0,dal:ok?'':OV[qi][oi][0],tepki_sn:Math.round((now-tShown)/1000),gecen_sn:Math.round((now-t0)/1000),durum:st});
   if(ok){pr.done=true;sfx.ok();play(scriptFor(qi,'ok'),{skipTxt:false},()=>setTimeout(()=>finish(true),900));cur.info=null}
   else if(st==='tamamlanamadi'){pr.done=true;pr.inc=true;sfx.bad();toast('Birlikte bilimsel açıklamaya bakalım',3000);play(scriptFor(qi,'fb'),{dal:'bilimsel_aciklama',skipTxt:'Devam ⏭'},()=>setTimeout(()=>finish(false),900))}
-  else{sfx.bad();play(scriptFor(qi,oi),{dal:OV[qi][oi][0],skipTxt:'Şıklara dön ⏭'},()=>setTimeout(()=>{busy=false;dn();showChoose()},700))}}
+  else{sfx.bad();const sc=scriptFor(qi,oi);sc.claim=LET[sel]+') '+q.s1.o[oi];play(sc,{dal:OV[qi][oi][0],skipTxt:'Şıklara dön ⏭'},()=>setTimeout(()=>{busy=false;dn();showChoose()},700))}}
  function finish(ok){if(mode==='sync'){S.finInfo={ok};go('wait')}else{o.onDone&&o.onDone()}}
  if(mode==='sync'){
   // arka planda giriş sahnesi sessiz döner, şıklar hemen açılır
